@@ -65,3 +65,15 @@ When resolving `${PLUGIN_ROOT}` (`plugin_root`) externally, check in order:
 7. Relative path to the installed plugin directory
 
 *(Contributor plugin checkouts maintain canonical sources for these scripts under top-level `src/`, synchronized into `skills/plan-product/scripts/` by `scripts/assemble.mjs`.)*
+
+---
+
+## 5. Execution Modes, Zero-Guessing Sufficiency Gate & No Skill-Leak Rule
+
+- **Interactive Mode (default):** Ask one blocking question cluster at a time, present numbered choices in terminal runtimes, mark inferred items with `[inferred]`, and confirm before writing. When opening an existing document with `status: blocked` and `## Open Questions & Blockers` (for example after a `dev-delivery` `HALT 1` / `HALT 2` Draft PR), prioritize interviewing directly against those listed blockers; once resolved and confirmed, transition `status: blocked` -> `status: planned` and remove the resolved `## Open Questions & Blockers` section.
+- **Autonomous / Non-Interactive Mode (explicit headless delegation without user prompts):** Bootstrap missing starter docs via `init.mjs` (zero-footprint, no `.nyssa-ai/plan-product/` created), read resolved templates before writing, validate output via `validate-docs.mjs`, and apply the **Zero-Guessing Sufficiency Gate**:
+  1. **Actor & Entry Trigger**,
+  2. **Observable Outcomes & Failure Paths**, and
+  3. **Scope, Risk & Domain Constraints**.
+  If all three resolve unambiguously from the prompt + `docs/` (`product.md`, `GLOSSARY.md`, `concepts/`, `specs/*.json`) + on-demand CodeGraph (`codegraph_explore` / ephemeral `.temp/codegraph/` when source code exists), write Model v2 docs (`status: planned`) with zero `[inferred]` guesses. If any material question remains ambiguous, write partial docs preserving known facts stamped `status: blocked` with an itemized `## Open Questions & Blockers` section and return the blocker list.
+- **Public-Repo No Skill-Leak Rule:** Never emit `.tessl/plugins/...` paths, `SKILL.md` prompt instructions, or internal workflow/rubric text into committed `docs/` files, `## Open Questions & Blockers`, PR comments, or commit messages.

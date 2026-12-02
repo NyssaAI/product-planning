@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.14.2 - Plugin quality remediation, typed references, CLI ergonomics & `dev-standards` v0.13.0 sync
+
+- **Skill Quality & Progressive Disclosure (`skills/plan-product/`):**
+  - Renamed `references/configuration-and-paths.md` to canonical typed `references/guide-configuration-and-paths.md`, offloaded detailed Interactive/Autonomous Zero-Guessing Sufficiency Gate and Public-Repo No Skill-Leak prose from `SKILL.md` (reducing `SKILL.md` from 3,059 to 2,058 tokens), added `## Examples` and `## Troubleshooting`, and added explicit `INVOKES:` and `DO NOT USE FOR:` routing cues in frontmatter (`waza check` Compliance Score: `High`).
+- **Validator, CLI Ergonomics & CI Hardening:**
+  - Updated `src/validation/validate.mjs` to tolerate gitignored local IDE dot-directories (`.vs`, `.vscode`, `.idea`), enforce canonical typed `references/*.md` prefixes (`workflow-*`, `rule-*`, `foundation-*`, `guide-*`), enforce `evals/waza/skills/plan-product/eval.yaml` version parity with `plugin.json`, and support `--help` / `-h`.
+  - Added `--help` / `-h` usage output to `scripts/assemble.mjs` and added a `concurrency:` (`cancel-in-progress: true`) guard to `.github/workflows/validate.yml`.
+- **Standards & Review Alignment:**
+  - Synced `AGENTS.md` and `CLAUDE.md` to `dev-standards` `v0.13.0` (`check_adoption.py --sync`) and recorded the 10-dimension architectural assessment at `docs/plans/2026.12.01-plan-product-refinement.md`.
+
 ## 0.14.1 - Tessl-native `references/` consolidation, lean Scope Directive & skill quality improvements
 
 - **Tessl-Native Skill & Reference Layout (`skills/plan-product/`):**

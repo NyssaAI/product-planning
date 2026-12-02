@@ -11,7 +11,7 @@ Same content as `CLAUDE.md`. Authoritative domain terms and 5-root filesystem bo
   - `references/workflow-use-case.md`: actor workflows (`UC-gg.nn.uu`), entry routes, process trees, alternatives, and failures.
   - `references/workflow-development-plan.md`: phased development plan (`docs/plans/development-plan.md`), stable step IDs (`DP-pp.ss`), dependencies, and `- Verify:` checkpoints.
   - `references/workflow-maintain.md`: model versioning, legacy migration (`v1` and `docs/roadmap.md` to `v2`), and reference reconciliation.
-  - `references/configuration-and-paths.md`: zero-footprint config/template precedence, 5-root `runtime_root`, opt-in telemetry, and script resolution.
+  - `references/guide-configuration-and-paths.md`: zero-footprint config/template precedence, 5-root `runtime_root`, opt-in telemetry, execution modes, and script resolution.
 - Matching slash commands in `commands/`: `plan-product`, `plan-concept`, `plan-feature`, `plan-use-case`, `plan-development`, `plan-maintain`.
 
 ## Repository contract
@@ -26,7 +26,7 @@ Preserve user-authored documents, local notes, custom templates, and stable iden
 - `src/migration/`: deterministic Model v1 and legacy roadmap migrator (`migrate.mjs`).
 - `src/validation/`: repository structure, `harness-adapter`, and planning contract validator (`validate.mjs`).
 - `scripts/assemble.mjs`: maintainer build script projecting `plugin.json` into host `harness-adapter` manifests.
-- `skills/plan-product/`: unified facade skill (`SKILL.md`), bundled `assets/`, deterministic `scripts/`, and `references/` (`configuration-and-paths.md` + six `workflow-*.md` runbooks).
+- `skills/plan-product/`: unified facade skill (`SKILL.md`), bundled `assets/`, deterministic `scripts/`, and `references/` (`guide-configuration-and-paths.md` + six `workflow-*.md` runbooks).
 - `commands/`: matching command entrypoints.
 - `docs/`: `GLOSSARY.md`, `product.md`, `features.md`, `tech-stack.md`, `concepts/`, `features/`, and `plans/development-plan.md` (zero `docs/code-map/`; CodeGraph stays strictly ephemeral in gitignored `.temp/codegraph/`).
 - `test/unit/` & `test/use_case/`: fast isolated unit tests and end-to-end CLI workflow tests.
@@ -35,7 +35,7 @@ Preserve user-authored documents, local notes, custom templates, and stable iden
 Node.js 22 or later runs all `src/` modules and tests with zero runtime dependencies. Run `npm run validate`, `npm run assemble`, `npm test`, `npm run eval:prepare`, and `npm pack --dry-run` after relevant changes.
 
 # Development standards (typescript)
-<!-- dev-standards: language=typescript version=0.11.2 revision=0793bb4775e8cadbefb3cbc8220799b072fee031 sha256=3f4c5111c3d67e7610db57aea906f6147c00b312378bb883cf0832d438a07467 -->
+<!-- dev-standards: language=typescript version=0.13.0 revision=cfe8c5d97e460f57b42a5fe1f13261e2b986d3d5 sha256=3f4c5111c3d67e7610db57aea906f6147c00b312378bb883cf0832d438a07467 -->
 
 - **Ubiquitous Language**: Ground all domain concepts, variables, boundary DTOs, and state transitions in the project's authoritative Ubiquitous Language (`docs/GLOSSARY.md` or `docs/concepts/`, and `apps/<app>/docs/GLOSSARY.md` + root Context Map in a monorepo). Banned synonyms and naming drift are strictly prohibited (`ARCH-NAME`).
 - **Code Navigation (`CodeGraph`)**: Reach for `codegraph_explore` (bundled in the `dev-standards` MCP server, or `node <plugin_root>/skills/dev-standards/scripts/codegraph-mcp.mjs --cli explore "<query>"` via CLI — never bare `codegraph`) backed by strictly ephemeral gitignored indexes in `.temp/codegraph/` (never commit `codegraph.db` or create `.codegraph/` or `docs/code-map/`) before executing recursive file searches (`find`, `dir`, globbing) or broad repository greps (`rg`, `Select-String`). Never generate `CODE_MAP.md` files; warm or refresh ephemeral `.temp/codegraph/` indexes with `--sync-codegraph`.

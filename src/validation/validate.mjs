@@ -243,6 +243,16 @@ function validatePluginEvals(repoRoot, fail, pass) {
   if (!/^skill:\s*["']?plan-product["']?\s*(?:#.*)?$/m.test(evalYaml)) {
     wazaFail(`${wazaEvalRel} must reference "skill: plan-product"`);
   }
+  const pluginJsonPath = path.join(repoRoot, 'plugin.json');
+  if (existsSync(pluginJsonPath)) {
+    const pluginVersion = JSON.parse(readFileSync(pluginJsonPath, 'utf8')).version;
+    const evalVersionMatch = evalYaml.match(/^version:\s*["']?([^"'\r\n#]+?)["']?\s*(?:#.*)?$/m);
+    if (!evalVersionMatch || evalVersionMatch[1].trim() !== pluginVersion) {
+      wazaFail(
+        `${wazaEvalRel} version (${evalVersionMatch ? evalVersionMatch[1].trim() : 'missing'}) must match plugin.json version (${pluginVersion})`
+      );
+    }
+  }
 
   const wazaTasksDir = path.join(repoRoot, 'evals/waza/skills/plan-product/tasks');
   const taskFiles = existsSync(wazaTasksDir) && statSync(wazaTasksDir).isDirectory()
@@ -489,6 +499,13 @@ export function validate(repoRoot = PLUGIN_ROOT, options = {}) {
         }
       }
 
+      if (rel.startsWith('skills/plan-product/references/')) {
+        const refBase = path.basename(rel);
+        if (!/^(?:workflow|rule|foundation|guide)-[a-z0-9-]+\.md$/.test(refBase)) {
+          fail(`${rel} must use a canonical typed reference prefix (workflow-*, rule-*, foundation-*, or guide-*)`);
+        }
+      }
+
       if (!content.includes('> [!IMPORTANT] Scope Directive')) {
         fail(`${rel} missing '> [!IMPORTANT] Scope Directive' header`);
       } else {
@@ -519,7 +536,7 @@ export function validate(repoRoot = PLUGIN_ROOT, options = {}) {
       'skills', 'src', 'test', 'evals', 'docs', 'scripts',
       'commands', 'harness-adapters', '.temp', '.github',
       '.claude-plugin', '.codex-plugin', '.cursor-plugin', '.tessl-plugin',
-      '.nyssa-ai', '.claude', 'node_modules', '.git',
+      '.nyssa-ai', '.claude', '.vs', '.vscode', '.idea', 'node_modules', '.git',
     ];
     for (const entry of readdirSync(repoRoot, { withFileTypes: true })) {
       if (forbiddenSelfLoadedRoots.has(entry.name)) {
@@ -620,6 +637,11 @@ export function validate(repoRoot = PLUGIN_ROOT, options = {}) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const args = process.argv.slice(2);
+    if (args.includes('--help') || args.includes('-h')) {
+      console.log('Usage: node <plugin_root>/src/validation/validate.mjs [--repo-root <repo_root> | <repo_root>]');
+      console.log('Validates plugin manifests, harness-adapters, evals/ matrix & Waza contracts, docs/ lockdown, concepts, and development plan links.');
+      process.exit(0);
+    }
     let targetRepo = null;
     for (let i = 0; i < args.length; i++) {
       if (args[i] === '--repo-root' && i + 1 < args.length) targetRepo = args[++i];

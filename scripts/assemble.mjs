@@ -536,9 +536,12 @@ function parseCliArgs(argv) {
   let mode = 'check';
   let modeSet = false;
   let outputDir;
+  let help = false;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
-    if (arg === '--output-dir') {
+    if (arg === '--help' || arg === '-h') {
+      help = true;
+    } else if (arg === '--output-dir') {
       if (i + 1 >= argv.length) {
         throw new Error('Missing directory argument after --output-dir');
       }
@@ -557,12 +560,17 @@ function parseCliArgs(argv) {
       throw new Error(`Unexpected positional argument: ${arg}`);
     }
   }
-  return { mode, outputDir };
+  return { mode, outputDir, help };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const { mode, outputDir } = parseCliArgs(process.argv.slice(2));
+    const { mode, outputDir, help } = parseCliArgs(process.argv.slice(2));
+    if (help) {
+      console.log('Usage: node scripts/assemble.mjs [check|write] [--output-dir <dir>]');
+      console.log('Projects canonical plugin.json metadata into harness-adapter manifests, skill script mirrors, and staged host bundles.');
+      process.exit(0);
+    }
     assemble(mode, outputDir !== undefined ? { outputDir } : {});
     console.log(`Harness-adapter assemblies in sync (${mode}).`);
   } catch (err) {

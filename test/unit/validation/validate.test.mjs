@@ -612,12 +612,17 @@ test('validate plugin mode enforces cross-plugin compliance (root bans, .gitattr
   expectValidationFailure(/Retired 'skills\/plan-product\/workflows\/' directory detected/);
   rmSync(retiredWorkflowsDir, { recursive: true, force: true });
 
-  const refPath = path.join(tempPlugin, 'skills/plan-product/references/configuration-and-paths.md');
+  const refPath = path.join(tempPlugin, 'skills/plan-product/references/guide-configuration-and-paths.md');
   const validRef = readFileSync(refPath, 'utf8');
   writeFileSync(refPath, validRef.replace('> [!IMPORTANT] Scope Directive', '> Note'), 'utf8');
-  expectValidationFailure(/references\/configuration-and-paths\.md missing '> \[!IMPORTANT\] Scope Directive' header/);
+  expectValidationFailure(/references\/guide-configuration-and-paths\.md missing '> \[!IMPORTANT\] Scope Directive' header/);
   writeFileSync(refPath, validRef, 'utf8');
   assert.doesNotThrow(() => validate(tempPlugin, { validatePlugin: true, userHome: null }));
+
+  const untypedRefPath = path.join(tempPlugin, 'skills/plan-product/references/untyped-notes.md');
+  writeFileSync(untypedRefPath, '# Notes\n\n> [!IMPORTANT] Scope Directive\n> Test.\n', 'utf8');
+  expectValidationFailure(/must use a canonical typed reference prefix/);
+  rmSync(untypedRefPath, { force: true });
 
   // 5. Retired skills/*/agents/ (openai.yaml) and harness-adapters/codex/**/openai.yaml ban
   const retiredSkillAgentsDir = path.join(tempPlugin, 'skills/plan-product/agents');
