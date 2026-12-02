@@ -18,7 +18,7 @@ test('all hosts expose the plan-product facade, 6 workflow references, and 6 com
   assert.equal(existsSync(path.join(root, 'skills/plan-product/workflows')), false);
   assert.deepEqual(
     readdirSync(path.join(root, 'skills/plan-product/references')).sort(),
-    ['configuration-and-paths.md', ...workflowNames.map(w => `workflow-${w}.md`)].sort()
+    ['guide-configuration-and-paths.md', ...workflowNames.map(w => `workflow-${w}.md`)].sort()
   );
   assert.deepEqual(
     readdirSync(path.join(root, 'commands')).sort(),
@@ -94,7 +94,7 @@ test('active skills, workflows, commands, templates, docs, and evals align with 
     'AGENTS.md',
     'CLAUDE.md',
     'skills/plan-product/SKILL.md',
-    'skills/plan-product/references/configuration-and-paths.md',
+    'skills/plan-product/references/guide-configuration-and-paths.md',
     ...workflowNames.map(w => `skills/plan-product/references/workflow-${w}.md`),
     ...commandNames.map(c => `commands/${c}.md`),
     'skills/plan-product/assets/templates/development-plan.md',
@@ -114,7 +114,7 @@ test('active skills, workflows, commands, templates, docs, and evals align with 
   const noRetiredCodeMapFiles = new Set([
     'README.md',
     'skills/plan-product/SKILL.md',
-    'skills/plan-product/references/configuration-and-paths.md',
+    'skills/plan-product/references/guide-configuration-and-paths.md',
     ...workflowNames.map(w => `skills/plan-product/references/workflow-${w}.md`),
     ...commandNames.map(c => `commands/${c}.md`),
     'skills/plan-product/assets/templates/development-plan.md',
@@ -288,7 +288,7 @@ test('release package ships Scale A src/ runtime and initializes without depende
   );
   assert.deepEqual(
     files.filter(file => file.startsWith('skills/plan-product/references/')),
-    ['skills/plan-product/references/configuration-and-paths.md', ...workflowNames.map(w => `skills/plan-product/references/workflow-${w}.md`)].sort()
+    ['skills/plan-product/references/guide-configuration-and-paths.md', ...workflowNames.map(w => `skills/plan-product/references/workflow-${w}.md`)].sort()
   );
   assert.deepEqual(files.filter(file => file.startsWith('skills/plan-product/workflows/')), []);
   assert.ok(files.includes('skills/plan-product/SKILL.md'));

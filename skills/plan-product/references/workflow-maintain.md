@@ -40,7 +40,7 @@
    - Request confirmation before running migration.
 
 ### 2. Migration Execution
-1. Run `node "<skill-dir>/scripts/migration/migrate.mjs"` from `repo_root` (see [`configuration-and-paths.md`](configuration-and-paths.md) for `<skill-dir>` and `${PLUGIN_ROOT}` resolution).
+1. Run `node "<skill-dir>/scripts/migration/migrate.mjs"` from `repo_root` (see [`guide-configuration-and-paths.md`](guide-configuration-and-paths.md) for `<skill-dir>` and `${PLUGIN_ROOT}` resolution).
 2. The migrator deterministically:
    - Relocates `.nyssa-ai/plan-product/usage/` -> `.nyssa-ai/plan-product/runtime/usage/`, prunes legacy `.plan-product/`, copied `schema.json`, and copied `templates/`, and retains a minimal sparse `version: 2` `.nyssa-ai/plan-product/config.json` **only** when custom non-default paths exist (pruning default-only config cleanly for zero-footprint operation).
    - Renames feature directories from `f-nxx` to `f-gg.nn` and use case files from `uc-nnn-*` to `uc-gg.nn.uu-*`.

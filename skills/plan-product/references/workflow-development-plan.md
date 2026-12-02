@@ -53,7 +53,7 @@ Every `DP-pp.ss` step in `docs/plans/development-plan.md` must capture high-sign
 ## Procedure
 
 ### 1. Initialization, Context Assembly & Conditional CodeGraph Detection
-1. Resolve effective paths (`plugin_root` defaults -> `~/.nyssa-ai/plan-product/config.json` -> optional `<repo_root>/.nyssa-ai/plan-product/config.json`). If required starter `docs/` files are missing, run `node "<skill-dir>/scripts/init/init.mjs"` (adding `--unit <apps/...|tools/...>` for monorepo units; see [`configuration-and-paths.md`](configuration-and-paths.md)).
+1. Resolve effective paths (`plugin_root` defaults -> `~/.nyssa-ai/plan-product/config.json` -> optional `<repo_root>/.nyssa-ai/plan-product/config.json`). If required starter `docs/` files are missing, run `node "<skill-dir>/scripts/init/init.mjs"` (adding `--unit <apps/...|tools/...>` for monorepo units; see [`guide-configuration-and-paths.md`](guide-configuration-and-paths.md)).
 2. Read the resolved `development-plan.md` template (`user_home` -> `plugin_root`, or existing repo override) to confirm the target structure.
 3. Read the feature inventory (`paths.features`). If absent or containing only placeholder features, route user to [`references/workflow-product.md`](workflow-product.md).
 4. **Assemble Architectural & Contract Context** (read document contents rather than merely checking file existence on disk):

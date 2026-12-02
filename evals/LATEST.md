@@ -1,7 +1,7 @@
 # Latest plugin evaluation
 
 Generated from [matrix.json](matrix.json), [scenarios/product-planning/cases.json](scenarios/product-planning/cases.json), [waza/skills/plan-product/eval.yaml](waza/skills/plan-product/eval.yaml), and verified `.temp/evals/evidence/` receipts by `node evals/report.mjs generate`.
-Candidate SHA-256: `9b3e94cc7dc3d00f68322d4356512fba15548e647a501200670b61e1a4f150e9`. Suite revision: `0.14.1`.
+Candidate SHA-256: `b627d69864390f23b12eb69a785cf37ba4f23e1fe818257b25ecb9e15c2f8558`. Suite revision: `0.14.2`.
 
 A missing or failing required row blocks release. A consistent report does not imply release readiness.
 
